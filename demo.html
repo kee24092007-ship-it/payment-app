@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Payment App - Live Demo</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0/dist/chart.umd.js" integrity="sha384-iU8HYtnGQ8Cy4zl7gbNMOhsDTTKX02BTXptVP/vqAWIaTfM7isw76iyZCsjL2eVi" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gridjs@5.0.2/dist/gridjs.umd.js" integrity="sha384-/XXDzxe4FsGiAe50i/u9pY/Vy/uX654MHB1xoc1BJNnH1WXHhqHga9g3q5tF4gj7" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.min.js" integrity="sha384-EOXBFmc3gx5mb+vn0vPvvGqACToJD24hhacX5Yx+8NUUQrHIle/Qi5Bg9o3zKwW2" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gridjs@5.0.2/dist/theme/mermaid.min.css" integrity="sha384-jZvDSsmGB9oGGT/4l9bHXGoAv1OxvG/cFmSo0dZaSqmBgvQTKDBFAMftlXTmMbNW" crossorigin="anonymous">
+  <script>mermaid.initialize({ startOnLoad: true, securityLevel: "strict" })</script>
+  <style>
+    :root { color-scheme: light; }
+    body { background: #f8f9fa; font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 20px; }
+    .max-width { max-width: 1200px; margin: 0 auto; }
+    .header { text-align: center; margin-bottom: 30px; }
+    .header h1 { font-size: 2rem; color: #1a1a2e; margin-bottom: 5px; }
+    .header p { color: #64748b; font-size: 1rem; }
+    .section { background: white; padding: 20px; margin-bottom: 20px; border-radius: 8px; }
+    .grid { min-height: 400px; }
+    .chart-container { height: 300px; margin: 20px 0; }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 500; margin: 2px; }
+    .badge-high { background: #fee2e2; color: #dc2626; }
+    .badge-medium { background: #fef3c7; color #d97706; }
+    .badge-low { background: #f3f4f6; color: #6b7280; }
+    .feature-card { padding: 15px; border-radius: 8; margin: 10px 0; }
+    .feature-card.high { background: #fee2e2; border: 1px solid #fca5a5; }
+    .feature-card.medium { background: #fef3c7; border: 1px solid #fbbf24; }
+    .feature-card.low { background: #e5e7eb; border: 1px solid #d1d5db; }
+  </style>
+</head>
+<body>
+  <div class="max-width">
+    <div class="header">
+      <h1>Digital Payment App</h1>
+      <p>Live Demo - A modern UPI payment interface</p>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+      <div class="feature-card high p-6 rounded-lg">
+        <h3 class="text-xl font-bold text-red-600 mb-2">₹5,243</h3>
+        <p class="text-gray-600">Current Balance</p>
+      </div>
+      <div class="feature-card medium p-6 rounded-lg">
+        <h3 class="text-xl font-bold text-orange-600 mb-2">₹12,800</h3>
+        <p class="text-gray-600">Monthly Spending</p>
+      </div>
+      <div class="feature-card low p-6 rounded-lg">
+        <h3 class="text-xl font-bold text-green-600 mb-2">+₹3,200</h3>
+        <p class="text-gray-600">Net Income</p>
+      </div>
+    </div>
+
+    <!-- Transaction History Table -->
+    <section>
+      <h2 class="text-xl font-bold mb-4">Recent Transactions</h2>
+      <div class="grid p-4 rounded-lg bg-white shadow-sm">
+        <script>
+          new gridjs.Grid({
+            data: [
+              [{ colSpan: 6, rowSpan: 1, content: "No data available" }],
+            ],
+            columns: ["Date", "Type", "Description", "UPI Ref", "Amount", "Status"],
+            page: { enabled: true, limit: 5 },
+            sort: { enabled: true },
+            style: { border: "1px solid #e2e8f0", borderRadius: "4px" },
+          }).render(document.querySelector(".grid"));
+        </script>
+        <div class="spinner spinner-spin" style="width: 40px; height: 40px;"></div>
+        <p class="text-center text-gray-500 mt-4">Loading transactions...</p>
+      </div>
+    </section>
+
+    <!-- Fraud Detection -->
+    <section>
+      <h2 class="text-xl font-bold mb-4">Fraud Detection</h2>
+      <div class="grid grid-cols-1 gap-3">
+        <div class="feature-card high p-4 rounded-lg">
+          <div class="flex items-start gap-3">
+            <div class="w-3 h-3 rounded-red-500 flex-shrink-0"></div>
+            <div>
+              <p class="font-medium text-red-600">Large Payment Detected</p>
+              <p class="text-sm text-red-400">3 transactions of ₹10,000+ this month</p>
+            </div>
+          </div>
+        </div>
+        <div class="feature-card medium p-4 rounded-lg">
+          <div class="flex items-start gap-3">
+            <div class="w-3 h-3 rounded-orange-500 flex-shrink-0"></div>
+            <div>
+              <p class="font-medium text-orange-600">Rapid Fire Spending</p>
+              <p class="text-sm text-orange-400">5 transactions in 10 minutes</p>
+            </div>
+          </div>
+        </div>
+        <div class="feature-card low p-4 rounded-lg">
+          <div class="flex items-start gap-3">
+            <div class="w-3 h-3 rounded-yellow-500 flex-shrink-0"></div>
+            <div>
+              <p class="font-medium text-yellow-600">Unusual Timing</p>
+              <p class="text-sm text-yellow-400">2 transactions at 2:30 AM</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Spend Insights Chart -->
+    <section>
+      <h2 class="text-xl font-bold mb-4">Monthly Spending by Category</h2>
+      <div class="chart-container">
+        <canvas id="spendingChart"></canvas>
+        <script>
+          new Chart(document.getElementById('spendingChart'), {
+            type: 'bar',
+            data: {
+              labels: ['Food', 'Transfer', 'Bills', 'Recharge', 'Shopping'],
+              datasets: [{
+                label: 'Amount (₹)',
+                data: [8900, 5200, 2100, 450, 1200],
+                backgroundColor: ['#ef4444', '#3b82f6', '#10b981', '#f59e0b', '#8b5cf6'],
+              }],
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { display: false },
+                tooltip: { enabled: true }
+              }
+            }
+          });
+        </script>
+      </div>
+      <p class="text-sm text-gray-500 text-center">Chart: Monthly spending breakdown by category</p>
+    </section>
+
+    <!-- Group Expenses -->
+    <section>
+      <h2 class="text-xl font-bold mb-4">Group Expenses</h2>
+      <mermaid>
+        pie
+          title Group Expense: Weekend Trip
+          "Arjun Patel" : 800
+          "Priya Sharma" : 800
+          "Ravi Kumar" : 800 : "unresolved"
+          "Neha Singh" : 800 : "unresolved"
+      </mermaid>
+      <p class="text-sm text-gray-500 text-center">₹3,200 total • 2 unsettled • 2 settled</p>
+    </section>
+
+    <!-- Key Features Overview -->
+    <section>
+      <h2 class="text-xl font-bold mb-4">Key Features</h2>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="feature-card high p-4 rounded-lg">
+          <h4>🔒 Secure Login</h4>
+          <p>OTP + 4-digit PIN authentication</p>
+        </div>
+        <div class="feature-card medium p-4 rounded-lg">
+          <h4>💸 Send Money</h4>
+          <p>UPI ID, phone number, or QR code</p>
+        </div>
+        <div class="feature-card medium p-4 rounded-lg">
+          <h4>📊 Spend Insights</h4>
+          <p>Auto-categorized transactions, monthly summaries</p>
+        </div>
+        <div class="feature-card low p-4 rounded-lg">
+          <h4>⚠️ Fraud Detection</h4>
+          <p>Anomaly detection, scam warnings</p>
+        </div>
+        <div class="feature-card low p-4 rounded-lg">
+          <h4>👥 Group Expenses</h4>
+          <p>Split bills, settle-up suggestions</p>
+        </div>
+        <div class="feature-card medium p-4 rounded-lg">
+          <h4>📱 QR Payments</h4>
+          <p>Scan to pay instantly</p>
+        </div>
+        <div class="feature-card medium p-4 rounded-lg">
+          <h4>📈 Cash Flow Forecast</h4>
+          <p>Warns if you'll run short before month-end</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="mt-8 text-center text-sm text-gray-500">
+      <p>Digital Payment App Demo • Built with React, TypeScript & Vite</p>
+    </footer>
+  </div>
+</body>
+</html>
